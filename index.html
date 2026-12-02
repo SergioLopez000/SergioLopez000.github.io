@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sergio López · Software Quality Engineer</title>
+  <meta name="description" content="Portfolio de Sergio López, Software Quality Engineer: automatización Web, API y Mobile, quality gates en CI/CD e ingeniería de calidad asistida por IA." />
+  <meta property="og:title" content="Sergio López · Software Quality Engineer" />
+  <meta property="og:description" content="Automatización determinista, shift-left y calidad aumentada con IA." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2378C257'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%2314240F'%3ESL%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --border: #E2E8F0;
+      --border-soft: #F1F5F9;
+      --text: #1E293B;
+      --muted: #526071;
+      --side: #232B38;
+      --side-2: #2E3848;
+      --side-border: #333E4F;
+      --side-text: #CBD5E1;
+      --pass: #78C257;
+      --pass-bg: #E8F5E9;
+      --pass-text: #1B5E20;
+      --ai: #7C3AED;
+      --ai-bg: #F3EEFF;
+      --ai-text: #5B21B6;
+      --link: #0284C7;
+      --link-hover: #0369A1;
+      --mono: 'SF Mono', Menlo, Monaco, Consolas, monospace;
+      --sans: 'Avenir Next', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0F141B;
+        --surface: #161D27;
+        --surface-2: #1B2330;
+        --border: #2A3442;
+        --border-soft: #222B38;
+        --text: #E2E8F0;
+        --muted: #94A3B8;
+        --side: #0B1016;
+        --side-2: #18202B;
+        --side-border: #222B38;
+        --pass-bg: #16301A;
+        --pass-text: #9BE07A;
+        --ai: #A78BFA;
+        --ai-bg: #241A3D;
+        --ai-text: #C4B5FD;
+        --link: #38BDF8;
+        --link-hover: #7DD3FC;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0F141B;
+      --surface: #161D27;
+      --surface-2: #1B2330;
+      --border: #2A3442;
+      --border-soft: #222B38;
+      --text: #E2E8F0;
+      --muted: #94A3B8;
+      --side: #0B1016;
+      --side-2: #18202B;
+      --side-border: #222B38;
+      --pass-bg: #16301A;
+      --pass-text: #9BE07A;
+      --ai: #A78BFA;
+      --ai-bg: #241A3D;
+      --ai-text: #C4B5FD;
+      --link: #38BDF8;
+      --link-hover: #7DD3FC;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--link); }
+    a:hover { color: var(--link-hover); }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+    .mono { font-family: var(--mono); }
+    h1, h2, h3 { margin: 0; line-height: 1.25; }
+    p { margin: 0; }
+
+    /* Sidebar */
+    .side {
+      background: var(--side);
+      color: #F8FAFC;
+      border-bottom: 1px solid var(--side-border);
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .side-inner { padding: 16px; display: flex; flex-direction: column; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--side-border); }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 6px; background: var(--pass); color: #14240F;
+      font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .brand-title { font-size: 14px; font-weight: 700; color: #FFF; }
+    .brand-sub { font-size: 12px; color: var(--side-text); }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      font: inherit; font-size: 14px; text-align: left; padding: 8px 12px; border-radius: 4px;
+      background: transparent; border: 0; border-left: 4px solid transparent; color: var(--side-text); cursor: pointer;
+    }
+    .nav-btn:hover { background: rgba(46, 56, 72, .7); color: #FFF; }
+    .nav-btn[aria-current="true"] { background: var(--side-2); border-left-color: var(--pass); color: #FFF; font-weight: 600; }
+    .side-foot { display: none; padding: 20px; border-top: 1px solid var(--side-border); font-size: 12px; color: var(--side-text); }
+    .side-foot strong { display: block; color: #FFF; margin-bottom: 8px; }
+    .theme-btn {
+      margin-top: 14px; font: inherit; font-size: 12px; padding: 6px 10px; border-radius: 4px; cursor: pointer;
+      background: transparent; color: var(--side-text); border: 1px solid var(--side-border);
+    }
+    .theme-btn:hover { color: #FFF; border-color: var(--side-text); }
+
+    /* Main */
+    .content { flex: 1; min-width: 0; }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar h1 { font-size: 20px; }
+    .topbar p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .topbar-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    main { max-width: 1152px; margin: 0 auto; padding: 24px 16px 48px; display: flex; flex-direction: column; gap: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+    .hidden { display: none !important; }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+    .badge-pass { background: var(--pass-bg); color: var(--pass-text); }
+    .badge-ai { background: var(--ai-bg); color: var(--ai-text); }
+    .badge-neutral { background: var(--border-soft); color: var(--text); font-weight: 500; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; padding: 8px 14px; border-radius: 4px;
+      font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    }
+    .btn-primary { background: #0284C7; color: #FFF; }
+    .btn-primary:hover { background: #0369A1; color: #FFF; }
+    .btn-dark { background: #232B38; color: #FFF; border-color: var(--side-border); }
+    .btn-dark:hover { background: #1E293B; color: #FFF; }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--text); color: var(--text); }
+    .btn-pass { background: var(--pass-bg); color: var(--pass-text); border-color: var(--pass); }
+
+    /* Summary */
+    .summary { display: grid; grid-template-columns: 1fr; gap: 24px; }
+    .bio { padding: 20px; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; }
+    .ring { width: 144px; height: 144px; flex-shrink: 0; align-self: center; }
+    .bio-text { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .bio-text h2 { font-size: 19px; }
+    .bio-text p { font-size: 14px; color: var(--muted); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .meta { font-size: 12px; color: var(--muted); }
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+
+    .env { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .env-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .env-head h2 { font-size: 14px; }
+    .env dl { margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+    .env dl div { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--border-soft); padding-bottom: 6px; }
+    .env dl div:last-child { border-bottom: 0; }
+    .env dt { color: var(--muted); }
+    .env dd { margin: 0; font-family: var(--mono); font-weight: 600; text-align: right; }
+
+    /* AI band */
+    .ai-band { padding: 20px; display: flex; flex-direction: column; gap: 16px; border-left: 4px solid var(--ai); }
+    .ai-band h2 { font-size: 17px; }
+    .ai-band > p { font-size: 14px; color: var(--muted); max-width: 72ch; }
+    .ai-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .ai-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .ai-item h3 { font-size: 14px; }
+    .ai-item p { font-size: 13px; color: var(--muted); }
+    .ai-item .mono { font-size: 11px; color: var(--ai-text); }
+
+    /* Explorer */
+    .explorer { overflow: hidden; }
+    .explorer-head {
+      padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .explorer-head h2 { font-size: 16px; }
+    .explorer-head p { font-size: 12px; color: var(--muted); }
+    .explorer-body { display: grid; grid-template-columns: 1fr; }
+    .tree { border-bottom: 1px solid var(--border); }
+    .group { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .group + .group { border-top: 1px solid var(--border); }
+    .group-head { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700; color: var(--muted); }
+    .case {
+      width: 100%; font: inherit; text-align: left; padding: 10px; border-radius: 4px; cursor: pointer;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .case:hover { background: var(--surface-2); }
+    .case[aria-pressed="true"] { border-color: var(--pass); background: var(--pass-bg); }
+    .case-name { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; font-weight: 500; }
+    .case-name span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .case[aria-pressed="true"] .case-name { font-weight: 700; }
+    .bar { width: 8px; height: 24px; border-radius: 2px; background: var(--pass); flex-shrink: 0; }
+    .bar.ai { background: var(--ai); }
+    .case-tag { font-family: var(--mono); font-size: 11px; color: var(--link); flex-shrink: 0; }
+
+    .detail { padding: 20px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+    .detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    .detail-head h3 { font-size: 19px; margin-top: 4px; }
+    .label { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .detail-desc { font-size: 14px; }
+    .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .steps li { padding: 10px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: flex-start; gap: 10px; font-size: 13px; }
+    .steps .ok { font-family: var(--mono); font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--pass-bg); color: var(--pass-text); flex-shrink: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border); color: var(--muted); }
+    .detail-foot { border-top: 1px solid var(--border); padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+    .detail-foot .mono { color: var(--text); word-break: break-all; }
+
+    /* Contact */
+    .contact { padding: 20px; display: flex; flex-direction: column; gap: 18px; }
+    .contact h2 { font-size: 17px; }
+    .contact p { font-size: 14px; color: var(--muted); }
+    .contact .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .feedback { font-size: 12px; font-weight: 700; color: var(--pass-text); margin-top: 6px; }
+
+    footer { text-align: center; font-size: 12px; color: var(--muted); padding: 0 16px 32px; }
+
+    @media (min-width: 640px) {
+      .topbar { padding: 16px 32px; }
+      .topbar h1 { font-size: 24px; }
+      main { padding: 32px 32px 56px; }
+      .bio { flex-direction: row; align-items: center; padding: 24px; }
+      .ring { align-self: auto; }
+      .ai-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact { flex-direction: row; align-items: center; justify-content: space-between; padding: 24px; }
+    }
+    @media (min-width: 1024px) {
+      body { flex-direction: row; }
+      .side { width: 256px; min-height: 100vh; position: sticky; top: 0; height: 100vh; border-bottom: 0; border-right: 1px solid var(--side-border); }
+      .side-inner { padding: 20px; }
+      .nav { flex-direction: column; }
+      .side-foot { display: block; }
+      .summary { grid-template-columns: 1fr; }
+      .ai-grid { grid-template-columns: repeat(2, 1fr); }
+      .explorer-body { grid-template-columns: 5fr 7fr; }
+      .tree { border-bottom: 0; border-right: 1px solid var(--border); }
+      .detail { padding: 24px; }
+    }
+    @media (min-width: 1280px) {
+      .summary { grid-template-columns: 2fr 1fr; }
+      .ai-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="side">
+    <div class="side-inner">
+      <div class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <div class="brand-title">Quality Report</div>
+          <div class="brand-sub">Sergio López · QE</div>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Secciones del reporte">
+        <button type="button" class="nav-btn" data-view="all" aria-current="true">Vista completa</button>
+        <button type="button" class="nav-btn" data-view="resumen">Resumen</button>
+        <button type="button" class="nav-btn" data-view="ia">Calidad con IA</button>
+        <button type="button" class="nav-btn" data-view="suites">Suites (Experiencia)</button>
+        <button type="button" class="nav-btn" data-view="funcionalidades">Funcionalidades (Repos)</button>
+        <button type="button" class="nav-btn" data-view="contacto">Contacto</button>
+      </nav>
+    </div>
+    <div class="side-foot">
+      <strong>Estado de entrega</strong>
+      <span class="badge badge-pass" id="side-status">7 / 7 hitos superados</span>
+      <div><button type="button" class="theme-btn" id="theme-btn">Cambiar tema</button></div>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <div>
+        <h1>Sergio López — Software Quality Engineer</h1>
+        <p>Automatización Web, API y Mobile · Quality gates en CI/CD · Ingeniería de calidad asistida por IA</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge badge-pass mono">100% superado</span>
+        <a class="btn btn-primary" href="https://github.com/SergioLopez000" target="_blank" rel="noreferrer">github.com/SergioLopez000</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- Resumen -->
+      <section id="sec-resumen" class="summary" aria-label="Resumen">
+        <div class="card bio">
+          <svg class="ring" viewBox="0 0 140 140" role="img" aria-label="Estado: 7 casos, 100% superados (6 de automatización, 1 de IA)">
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--border)" stroke-width="14" />
+            <!-- 6/7 pass green, 1/7 AI violet; circumference 339.29 -->
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--pass)" stroke-width="14"
+                    stroke-dasharray="290.82 339.29" transform="rotate(-90 70 70)" />
+            <circle cx="70" cy="70" r="54" fill="none" stroke="var(--ai)" stroke-width="14"
+                    stroke-dasharray="48.47 339.29" stroke-dashoffset="-290.82" transform="rotate(-90 70 70)" />
+            <text x="70" y="66" text-anchor="middle" fill="var(--text)" font-size="22" font-weight="700" font-family="Avenir Next, Segoe UI, sans-serif">100%</text>
+            <text x="70" y="86" text-anchor="middle" fill="var(--muted)" font-size="12" font-family="Avenir Next, Segoe UI, sans-serif">7 casos</text>
+          </svg>
+          <div class="bio-text">
+            <div class="row">
+              <span class="badge badge-pass">Perfil profesional</span>
+              <span class="badge badge-ai">+ IA</span>
+            </div>
+            <h2>Calidad desde el inicio, de la idea a producción</h2>
+            <p>
+              Como Software Quality Engineer en Sngular, participo en todas las fases del producto con un enfoque shift-left:
+              desde la definición de requisitos hasta la entrega, para detectar los problemas cuanto antes.
+              Combino las pruebas funcionales con la automatización y me apoyo en la IA en ambas, desde preparar casos de prueba
+              hasta escribir y revisar los tests automatizados.
+            </p>
+            <p>
+              Fuera del trabajo estoy aprendiendo a desarrollar con IA. Como proyecto personal estoy creando Rincón de Lectura,
+              una app Android. Lo que me interesa no es tanto la app como la metodología: escribir primero la especificación,
+              avanzar con TDD y dejar que los agentes propongan mientras yo decido y lo verifico todo con tests.
+            </p>
+            <div class="legend" aria-hidden="true">
+              <span><i style="background:var(--pass)"></i>Automatización y calidad</span>
+              <span><i style="background:var(--ai)"></i>Ingeniería con IA</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card env">
+          <div class="env-head">
+            <h2>Entorno técnico</h2>
+            <span class="meta">Stack</span>
+          </div>
+          <dl>
+            <div><dt>Web E2E</dt><dd>Playwright, Cypress</dd></div>
+            <div><dt>Mobile</dt><dd>Appium + WebdriverIO</dd></div>
+            <div><dt>API</dt><dd>REST Assured, JUnit 5</dd></div>
+            <div><dt>Lenguajes</dt><dd>TypeScript, Kotlin, Java</dd></div>
+            <div><dt>CI y contenedores</dt><dd>GitHub Actions, Docker</dd></div>
+            <div><dt>Calidad y reportes</dt><dd>Lefthook, Kover, Allure</dd></div>
+            <div><dt>IA aplicada</dt><dd>Claude Code, SDD, MCP</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- Calidad con IA -->
+      <section id="sec-ia" class="card ai-band" aria-labelledby="ia-title">
+        <div class="row">
+          <span class="badge badge-ai">Nueva suite</span>
+          <span class="meta mono">ai-quality-engineering</span>
+        </div>
+        <h2 id="ia-title">Ingeniería de calidad con IA</h2>
+        <p>
+          La IA es una herramienta, no un atajo: la uso para estructurar el trabajo y ampliar cobertura,
+          pero las decisiones de arquitectura y la verificación final son humanas y se apoyan en pruebas automáticas.
+        </p>
+        <div class="ai-grid">
+          <div class="ai-item">
+            <span class="mono">openspec/</span>
+            <h3>Spec-Driven Development</h3>
+            <p>Propuesta, especificación Gherkin, diseño y tareas antes de escribir código, con trazabilidad versionada en el repositorio.</p>
+          </div>
+          <div class="ai-item">
+            <span class="mono">RED → GREEN → REFACTOR</span>
+            <h3>TDD estricto con agentes</h3>
+            <p>Agentes que implementan test-first sobre arquitectura hexagonal; cada cambio entra solo con la suite en verde.</p>
+          </div>
+          <div class="ai-item">
+            <span class="mono">.claude/skills</span>
+            <h3>Diseño de casos de prueba</h3>
+            <p>Skills propios que transforman historias de usuario y criterios de aceptación en casos límite y planes de prueba.</p>
+          </div>
+          <div class="ai-item">
+            <span class="mono">.claude/agents</span>
+            <h3>Revisión y agentes</h3>
+            <p>Revisión multi-perspectiva (riesgo, legibilidad, fiabilidad, resiliencia) e integración de herramientas vía MCP.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Explorador -->
+      <section id="sec-arbol" class="card explorer" aria-labelledby="explorer-title">
+        <div class="explorer-head">
+          <div>
+            <h2 id="explorer-title">Explorador de suites y funcionalidades</h2>
+            <p>Selecciona un puesto o repositorio para inspeccionar sus pasos y enlaces.</p>
+          </div>
+          <span class="badge badge-pass mono">7 superados / 0 fallidos</span>
+        </div>
+
+        <div class="explorer-body">
+          <div class="tree">
+            <div class="group" id="grupo-suites">
+              <div class="group-head"><span>Suites — Experiencia</span><span>Trayectoria</span></div>
+              <button type="button" class="case" data-case="exp-sngular"><span class="case-name"><span class="bar"></span><span>Sngular — Software Quality Engineer</span></span><span class="case-tag">Actualidad</span></button>
+              <button type="button" class="case" data-case="exp-ai"><span class="case-name"><span class="bar ai"></span><span>AI-Assisted Quality Engineering</span></span><span class="case-tag">Actualidad</span></button>
+              <button type="button" class="case" data-case="exp-automation"><span class="case-name"><span class="bar"></span><span>QA Automation y Functional Engineer</span></span><span class="case-tag">Etapa previa</span></button>
+              <button type="button" class="case" data-case="exp-tester"><span class="case-name"><span class="bar"></span><span>Quality Assurance Tester</span></span><span class="case-tag">Base</span></button>
+            </div>
+
+            <div class="group" id="grupo-funcionalidades">
+              <div class="group-head"><span>Funcionalidades — Repositorios públicos</span><span class="mono">SergioLopez000</span></div>
+              <button type="button" class="case" data-case="repo-book"><span class="case-name"><span class="bar"></span><span>android-book-tracker</span></span><span class="case-tag">Kotlin + IA</span></button>
+              <button type="button" class="case" data-case="repo-pw"><span class="case-name"><span class="bar"></span><span>playwright-cli-practice</span></span><span class="case-tag">Playwright CLI</span></button>
+              <button type="button" class="case" data-case="repo-cy"><span class="case-name"><span class="bar"></span><span>cypress-demoblaze</span></span><span class="case-tag">Cypress POM</span></button>
+            </div>
+          </div>
+
+          <div class="detail" aria-live="polite">
+            <div class="detail-head">
+              <div>
+                <span id="detail-suite" class="meta mono"></span>
+                <h3 id="detail-title"></h3>
+              </div>
+              <div class="row">
+                <span class="badge badge-pass mono">SUPERADO</span>
+                <span id="detail-duration" class="badge badge-neutral mono"></span>
+              </div>
+            </div>
+            <div>
+              <div class="label">Descripción</div>
+              <p id="detail-desc" class="detail-desc"></p>
+            </div>
+            <div>
+              <div class="label">Cuerpo de ejecución (pasos verificados)</div>
+              <ul id="detail-steps" class="steps"></ul>
+            </div>
+            <div>
+              <div class="label">Etiquetas</div>
+              <div id="detail-tags" class="tags"></div>
+            </div>
+            <div class="detail-foot">
+              <div>Adjunto: <span id="detail-attachment" class="mono"></span></div>
+              <a id="detail-link" class="btn btn-primary" href="https://github.com/SergioLopez000" target="_blank" rel="noreferrer">Abrir en GitHub</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto -->
+      <section id="sec-contacto" class="card contact" aria-labelledby="contact-title">
+        <div>
+          <h2 id="contact-title">Ejecutores y contacto</h2>
+          <p>Abierto a proyectos de ingeniería de calidad, automatización, revisión de arquitectura QA y adopción de IA en equipos de testing.</p>
+          <p id="copy-feedback" class="feedback hidden" role="status"></p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-dark" href="https://github.com/SergioLopez000" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="btn btn-ghost" id="linkedin-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="btn btn-primary" id="mail-link" href="#">Enviar correo</a>
+          <button type="button" class="btn btn-pass" id="copy-email-btn">Copiar correo</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>© 2026 Sergio López · Hecho con HTML y CSS, sin dependencias · Publicado en GitHub Pages</footer>
+  </div>
+
+  <script>
+    (function () {
+      // ---- Configuración editable ----
+      var CONTACT_EMAIL = 'sergioisilo@gmail.com';
+      var LINKEDIN_URL = 'https://www.linkedin.com/in/sergiol%C3%B3pezmart%C3%ADn/';
+
+      var GH = 'https://github.com/SergioLopez000';
+      var cases = {
+        'exp-sngular': {
+          suite: 'Suite: Experiencia laboral',
+          title: 'Software Quality Engineer en Sngular',
+          duration: 'Actualidad',
+          desc: 'Pruebas funcionales y automatizadas en el mismo proyecto: análisis de requisitos, ejecución manual y exploratoria, y automatización de los flujos que más se repiten, todo con apoyo de IA.',
+          steps: [
+            'Análisis de requisitos y diseño de casos de prueba funcionales con ayuda de IA',
+            'Ejecución de pruebas manuales y exploratorias, con reporte de incidencias reproducibles',
+            'Automatización de los flujos repetitivos y revisión del código de pruebas asistida por IA'
+          ],
+          tags: ['Testing funcional', 'Automatización', 'IA aplicada', 'Exploratorio'],
+          attachment: 'github.com/SergioLopez000',
+          url: GH, cta: 'Ver perfil en GitHub'
+        },
+        'exp-ai': {
+          suite: 'Suite: Experiencia laboral · IA',
+          title: 'AI-Assisted Quality Engineering',
+          duration: 'Actualidad',
+          desc: 'Incorporación de agentes de IA al ciclo de desarrollo y calidad: especificaciones antes del código, implementación test-first guiada por agentes, diseño de casos de prueba y revisión estructurada, con verificación humana en cada paso.',
+          steps: [
+            'Spec-Driven Development (openspec): propuesta, specs Gherkin, diseño y tareas trazables',
+            'Agentes y skills propios en Claude Code para TDD estricto y diseño de casos de prueba',
+            'Revisión multi-perspectiva e integración de herramientas mediante servidores MCP'
+          ],
+          tags: ['Claude Code', 'SDD', 'Agentes', 'MCP', 'Prompt engineering'],
+          attachment: 'android-book-tracker/openspec',
+          url: GH + '/android-book-tracker/tree/main/openspec', cta: 'Ver specs en GitHub'
+        },
+        'exp-automation': {
+          suite: 'Suite: Experiencia laboral',
+          title: 'QA Automation y Functional Engineer',
+          duration: 'Etapa previa',
+          desc: 'Aquí di el salto a la automatización. Seguía probando a mano, pero empecé a convertir en tests los recorridos que más se repetían, tanto en web como en las APIs que había detrás.',
+          steps: [
+            'Automaticé los flujos de negocio más repetidos para no tener que probarlos a mano en cada versión',
+            'Validé las respuestas de las APIs para detectar fallos antes de que llegaran a la interfaz',
+            'Preparé reportes fáciles de leer para que el equipo viera rápido qué había fallado y por qué'
+          ],
+          tags: ['API', 'E2E', 'Agile', 'Exploratorio'],
+          attachment: 'Trayectoria profesional',
+          url: GH, cta: 'Ver perfil en GitHub'
+        },
+        'exp-tester': {
+          suite: 'Suite: Experiencia laboral',
+          title: 'Quality Assurance Tester',
+          duration: 'Base profesional',
+          desc: 'Donde empezó todo. Aprendí a leer requisitos con ojo crítico, a pensar en lo que nadie había previsto y a reportar errores de forma que cualquiera pudiera reproducirlos.',
+          steps: [
+            'Revisaba los criterios de aceptación y buscaba los casos límite antes de que llegara el código',
+            'Reportaba cada incidencia con pasos y evidencias para que el equipo pudiera reproducirla a la primera',
+            'Fui dando mis primeros pasos en automatización, lo que acabó llevándome a escribir tests en TypeScript'
+          ],
+          tags: ['Testing funcional', 'Casos límite', 'Bug reporting'],
+          attachment: 'Trayectoria profesional',
+          url: GH, cta: 'Ver perfil en GitHub'
+        },
+        'repo-book': {
+          suite: 'Funcionalidad: Proyecto personal',
+          title: 'android-book-tracker — Rincón de Lectura',
+          duration: 'Aprendiendo con IA',
+          desc: 'Proyecto personal para aprender a desarrollar con IA. La app (una biblioteca de libros leídos en Android) es la excusa; lo importante es la metodología: especificación antes del código, TDD estricto, arquitectura hexagonal y agentes que proponen mientras yo decido y verifico.',
+          steps: [
+            '102 tests unitarios y de integración en verde (JUnit, Turbine, Robolectric + Compose)',
+            'Suite E2E móvil con Appium + WebdriverIO en TypeScript',
+            'CI con GitHub Actions, CodeQL, Lefthook local y promoción controlada entre entornos',
+            'Trazabilidad completa en openspec/ y agentes/skills versionados en .claude/'
+          ],
+          tags: ['Kotlin', 'Hexagonal', 'Strict TDD', 'Appium', 'Kover', 'SDD'],
+          attachment: 'github.com/SergioLopez000/android-book-tracker',
+          url: GH + '/android-book-tracker', cta: 'Abrir android-book-tracker'
+        },
+        'repo-pw': {
+          suite: 'Funcionalidad: Repositorio público',
+          title: 'playwright-cli-practice',
+          duration: 'Playwright · Docker',
+          desc: 'Proyecto de práctica para aprender a usar el CLI de Playwright: creé la suite E2E sobre SauceDemo con esa herramienta, y la organicé con TypeScript y Page Object Model. Se puede ejecutar en una imagen Docker oficial de Playwright y en GitHub Actions.',
+          steps: [
+            'Suite de tests creada con el CLI de Playwright, que era el objetivo de la práctica',
+            'Page Object Model con principios SOLID y fixtures reutilizables',
+            'Ejecución reproducible en contenedor con versión de navegador alineada a @playwright/test',
+            'Doble reporte por ejecución: Playwright HTML y Allure'
+          ],
+          tags: ['Playwright CLI', 'TypeScript', 'Docker', 'Allure', 'GitHub Actions'],
+          attachment: 'github.com/SergioLopez000/playwright-cli-practice',
+          url: GH + '/playwright-cli-practice', cta: 'Abrir playwright-cli-practice'
+        },
+        'repo-cy': {
+          suite: 'Funcionalidad: Repositorio público',
+          title: 'cypress-demoblaze',
+          duration: 'Cypress · TypeScript',
+          desc: 'Suite E2E en Cypress para demoblaze.com con Page Object Model: selectores privados en cada página, BasePage abstracta para el navbar y datos de producto obtenidos en tiempo de ejecución.',
+          steps: [
+            'Precios y nombres de producto dinámicos en lugar de valores hardcodeados',
+            'Path aliases y ESLint con reglas de Cypress y convención de nombres',
+            'Allure integrado y CI en GitHub Actions en cada push/PR a main'
+          ],
+          tags: ['Cypress', 'TypeScript', 'POM', 'ESLint', 'Allure'],
+          attachment: 'github.com/SergioLopez000/cypress-demoblaze',
+          url: GH + '/cypress-demoblaze', cta: 'Abrir cypress-demoblaze'
+        }
+      };
+
+      var $ = function (id) { return document.getElementById(id); };
+      var caseBtns = Array.prototype.slice.call(document.querySelectorAll('.case'));
+
+      function selectCase(key) {
+        var d = cases[key];
+        if (!d) return;
+        caseBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-case') === key)); });
+        $('detail-suite').textContent = d.suite;
+        $('detail-title').textContent = d.title;
+        $('detail-duration').textContent = d.duration;
+        $('detail-desc').textContent = d.desc;
+        $('detail-attachment').textContent = d.attachment;
+        var link = $('detail-link');
+        link.href = d.url;
+        link.textContent = d.cta;
+
+        var steps = $('detail-steps');
+        steps.innerHTML = '';
+        d.steps.forEach(function (s) {
+          var li = document.createElement('li');
+          var ok = document.createElement('span');
+          ok.className = 'ok'; ok.textContent = 'OK';
+          var t = document.createElement('span');
+          t.textContent = s;
+          li.appendChild(ok); li.appendChild(t);
+          steps.appendChild(li);
+        });
+
+        var tags = $('detail-tags');
+        tags.innerHTML = '';
+        d.tags.forEach(function (tag) {
+          var s = document.createElement('span');
+          s.textContent = tag;
+          tags.appendChild(s);
+        });
+      }
+      caseBtns.forEach(function (b) {
+        b.addEventListener('click', function () { selectCase(b.getAttribute('data-case')); });
+      });
+      selectCase('exp-sngular');
+
+      // Navegación
+      var navBtns = Array.prototype.slice.call(document.querySelectorAll('.nav-btn'));
+      var sections = { resumen: $('sec-resumen'), ia: $('sec-ia'), arbol: $('sec-arbol'), contacto: $('sec-contacto') };
+      function setView(view) {
+        navBtns.forEach(function (b) { b.setAttribute('aria-current', String(b.getAttribute('data-view') === view)); });
+        var all = view === 'all';
+        sections.resumen.classList.toggle('hidden', !all && view !== 'resumen');
+        sections.ia.classList.toggle('hidden', !all && view !== 'ia');
+        sections.arbol.classList.toggle('hidden', !all && view !== 'suites' && view !== 'funcionalidades');
+        sections.contacto.classList.toggle('hidden', !all && view !== 'contacto');
+        $('grupo-suites').classList.toggle('hidden', view === 'funcionalidades');
+        $('grupo-funcionalidades').classList.toggle('hidden', view === 'suites');
+        if (view === 'suites') selectCase('exp-sngular');
+        if (view === 'funcionalidades') selectCase('repo-book');
+        window.scrollTo({ top: 0 });
+      }
+      navBtns.forEach(function (b) {
+        b.addEventListener('click', function () { setView(b.getAttribute('data-view')); });
+      });
+
+      // Contacto
+      $('mail-link').href = 'mailto:' + CONTACT_EMAIL;
+      $('linkedin-link').href = LINKEDIN_URL;
+      var copyBtn = $('copy-email-btn');
+      var feedback = $('copy-feedback');
+      copyBtn.addEventListener('click', function () {
+        var done = function (ok) {
+          feedback.textContent = ok ? 'Correo copiado: ' + CONTACT_EMAIL : 'Copia manual: ' + CONTACT_EMAIL;
+          feedback.classList.remove('hidden');
+          copyBtn.textContent = ok ? 'Correo copiado' : 'Copiar correo';
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(CONTACT_EMAIL).then(function () { done(true); }, function () { done(false); });
+        } else { done(false); }
+      });
+
+      // Tema
+      var root = document.documentElement;
+      try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+      $('theme-btn').addEventListener('click', function () {
+        var current = root.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = current === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
